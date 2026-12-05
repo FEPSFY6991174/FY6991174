@@ -84,11 +84,11 @@
 
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 
 <head>
 
-    <title>Conference Paper - ENG0018</title>
+    <title>The AI Poolside Coach - ENG0018 Conference Paper</title>
 
     <link rel="stylesheet"
           href="https://www.w3schools.com/w3css/4/w3.css">
@@ -215,7 +215,7 @@
         <hr>
 
         <h2>
-            <b>Conference Paper: Active Learning in Machine Learning</b>
+            <b>The AI Poolside Coach: How Computer Vision Could Change Swimming Coaching</b>
         </h2>
 
         <hr>
@@ -229,7 +229,7 @@
 
             <table class="contents">
                 <tr>
-                        <th>Table of contents</th>
+                    <th>Table of contents</th>
                 </tr>
 
                 <tr>
@@ -241,9 +241,23 @@
                 </tr>
 
                 <tr>
-                    <td>
-                        <a href="#Analysis">Analysis and discussion</a>
-                    </td>
+                    <td><a href="#Sees">How computer vision "sees" a swimmer</a></td>
+                </tr>
+
+                <tr>
+                    <td><a href="#Learn">What coaches could learn from it</a></td>
+                </tr>
+
+                <tr>
+                    <td><a href="#Limits">Limits and challenges</a></td>
+                </tr>
+
+                <tr>
+                    <td><a href="#Conclusion">Conclusion</a></td>
+                </tr>
+
+                <tr>
+                    <td><a href="#Presentation">Presentation</a></td>
                 </tr>
 
                 <tr>
@@ -254,176 +268,189 @@
 
         <hr>
 
-        <!-- Abstract -->
+        <!-- Abstract (NOT counted in the word count) -->
         <section class="paper-section">
             <h3 id="Abstract">Abstract</h3>
 
             <p class="ex1">
-                <pre style="white-space: pre-wrap;
-                            font-family: Arial, sans-serif;">Active learning is a machine learning approach in which a model selects the data from which it would benefit most by learning. Instead of labelling an entire dataset, the model requests labels for selected examples from an oracle, such as a human expert. This approach can reduce the amount of labelled training data required. This paper introduces the main principles of active learning, discusses querying strategies and considers how iterative selection can improve the efficiency of model training. The effectiveness of active learning depends on the quality of the selected samples, the reliability of the labels and the stopping criteria used during training.</pre>
+                [Write the abstract last: a standalone summary of the whole
+                article, 150 words maximum.]
             </p>
         </section>
 
         <hr>
 
-        <!-- Introduction -->
+        <!-- ============================================================ -->
+        <!-- MAIN ARTICLE: everything inside this div is counted          -->
+        <!-- (headings, citations, Table 1) - abstract and references are -->
+        <!-- deliberately OUTSIDE it.                                     -->
+        <!-- ============================================================ -->
+        <div id="Article_InText">
+
+            <!-- Introduction -->
+            <section class="paper-section">
+                <h3 id="Introduction">Introduction</h3>
+
+                <p>
+                    Traditionally, coaches check technique by looking at the swimmer from poolside or reviewing video by hand
+                    <a href="#ref-giulietti">(Giulietti <i>et al.</i>, 2023)</a>.
+                    This approach is very useful for beginner swimmers because errors can be spotted very easily since they just started.
+                    However, the more a swimmer trains, the better their technique becomes, and the harder it is to spot the small mistakes of an elite swimmer, such as an Olympian.
+                    Also, some circumstances can impact the vision of the coach: for example, when swimmers are underwater or at high speed, spotting a small error is often difficult for the eye of a coach.
+                    This is where AI could help.
+                    This article argues that computer vision, software that analyses video to track a swimmer&rsquo;s body, could give coaches detail they cannot see, but is not yet a routine tool.
+                </p>
+            </section>
+
+            <!-- Section 2: how it sees -->
+            <section class="paper-section">
+                <h3 id="Sees">How computer vision &ldquo;sees&rdquo; a swimmer</h3>
+
+                <p>
+                    To understand how the computer could help a swim coach it is important to understand how the computer &ldquo;sees&rdquo; the swimmer.
+                    First, the coach must record the swim with a camera, or even a drone that flies over the swimmer.
+                    After that the software will take the video and look at each frame, a frame being one still image.
+                    When the frames are played back-to-back, they form the video.
+                    For each frame the software finds key body points, such as the head, shoulders, elbows and knees.
+                    This is called &ldquo;pose estimation&rdquo;.
+                    Joining these points together creates the skeleton of the swimmer.
+                    For example, in a drone study
+                    <a href="#ref-tran">(Tran <i>et al.</i>, 2024)</a>
+                    33 body points are tracked to make the skeleton.
+                    But how does the software learn to spot those points?
+                    This is where neural networks come in.
+                    A neural network is software that learns from many example images that people have labelled, so it can recognise a body in new footage.
+                    SwimmerNET
+                    <a href="#ref-giulietti">(Giulietti <i>et al.</i>, 2023)</a>
+                    uses networks trained to pick out each body part from the surrounding water.
+                    Once the position of every point is known in every frame, the software can compare the different positions between the frames.
+                    This process allows the software to count strokes and measure arm angles
+                    <a href="#ref-tran">(Tran <i>et al.</i>, 2024)</a>.
+                </p>
+            </section>
+
+            <!-- Section 3: what coaches could learn -->
+            <section class="paper-section">
+                <h3 id="Learn">What coaches could learn from it</h3>
+
+                <p>
+                    [Write this section (about 225 words) here and refer to
+                    Table 1 in the text, e.g. &ldquo;as Table 1 shows&rdquo;.]
+                </p>
+
+                <!-- Table 1: check every entry against the papers before submitting -->
+                <table>
+                    <caption>Table 1: Three approaches to analysing swimming technique with computer vision</caption>
+
+                    <tr>
+                        <th>Study</th>
+                        <th>Camera view</th>
+                        <th>What it measures</th>
+                        <th>Main weakness</th>
+                    </tr>
+
+                    <tr>
+                        <td><a href="#ref-giulietti">Giulietti <i>et al.</i> (2023)</a></td>
+                        <td>Fixed underwater camera</td>
+                        <td>Position of body parts frame by frame</td>
+                        <td>Cannot see the far side of the body; models are not real-time</td>
+                    </tr>
+
+                    <tr>
+                        <td><a href="#ref-tran">Tran <i>et al.</i> (2024)</a></td>
+                        <td>Drone filming from above</td>
+                        <td>Arm angles, stroke timing and speed</td>
+                        <td>Splash lowers detection, especially in competition</td>
+                    </tr>
+
+                    <tr>
+                        <td><a href="#ref-li">Li and Ning (2025)</a></td>
+                        <td>Video classification</td>
+                        <td>Swimming posture recognition</td>
+                        <td>Needs powerful computers; small datasets</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Section 4: limits and challenges -->
+            <section class="paper-section">
+                <h3 id="Limits">Limits and challenges</h3>
+
+                <p>
+                    [Write this section (about 225 words) here: water problems,
+                    datasets and ethics.]
+                </p>
+            </section>
+
+            <!-- Section 5: conclusion -->
+            <section class="paper-section">
+                <h3 id="Conclusion">Conclusion</h3>
+
+                <p>
+                    [Write the conclusion (about 80-100 words) here.]
+                </p>
+            </section>
+
+        </div>
+        <!-- END OF COUNTED ARTICLE -->
+
+        <hr>
+
+        <!-- Presentation (NOT counted): paste the worksheet H4 slideshow code here -->
         <section class="paper-section">
-            <h3 id="Introduction">Introduction</h3>
+            <h3 id="Presentation">Presentation</h3>
 
-            <p class="ex1">
-                <pre style="white-space: pre-wrap;
-                            font-family: Arial, sans-serif;">Active Learning (Angluin, 1988; Cohn et al., 1994) is a paradigm where a concept is learnt by an intelligent machine through interaction between an oracle and the machine system over a sequence of learning epochs. A distinctive component of an active learning system is the querying strategy, which selects candidate training instances from a pool and evaluates their informativeness, meaning their potential to improve the classification model.
-
-Various strategies have been proposed, including Query by Committee (Seung et al., 1992), Monte Carlo estimation (Roy and McCallum, 2001), uncertainty sampling (Lewis and Gale, 1994) and version space reduction (Tong and Koller, 2001).
-
-At each epoch, the selected instances are presented to a machine or human oracle that knows the class labels. After the newly labelled instances are added to the current training set, a revised model is trained. The process continues until a stopping criterion is reached. The aim is to improve learning efficiently while reducing the need for large labelled datasets.</pre>
+            <p>
+                [Embed the slides with audio here, using the code from worksheet H4.]
             </p>
         </section>
 
         <hr>
 
-        <!-- Analysis and discussion -->
-        <section class="paper-section">
-            <h3 id="Analysis">Analysis and discussion</h3>
-
-            <p>
-                Active learning aims to improve the efficiency of machine
-                learning by selecting the most informative examples for
-                labelling. Rather than labelling every available example,
-                the system focuses on data that may provide the greatest
-                improvement to the model.
-            </p>
-
-            <p>
-                Uncertainty sampling selects examples for which the model
-                is least confident about its predictions. Query by
-                Committee uses disagreement between multiple models to
-                identify potentially informative examples. These methods
-                can reduce labelling effort, although their performance
-                depends on the dataset and the reliability of the
-                selected labels.
-            </p>
-
-            <p>
-                An important consideration is the stopping criterion.
-                If the process continues after useful information has
-                been exhausted, additional labelling may provide little
-                benefit. The quality of the oracle and the selection
-                strategy must therefore be considered when evaluating
-                active learning.
-            </p>
-
-            <h4>Mathematical notation using MathML</h4>
-
-            <p>
-                MathML can be used to represent mathematical expressions
-                in a structured format. The following example shows a
-                simple quadratic equation:
-            </p>
-
-            <div class="equation">
-                <math xmlns="http://www.w3.org/1998/Math/MathML">
-                    <mrow>
-                        <msup>
-                            <mi>x</mi>
-                            <mn>2</mn>
-                        </msup>
-                        <mo>+</mo>
-                        <mn>4</mn>
-                        <mo>&InvisibleTimes;</mo>
-                        <mi>x</mi>
-                        <mo>+</mo>
-                        <mn>4</mn>
-                        <mo>=</mo>
-                        <mn>0</mn>
-                    </mrow>
-                </math>
-            </div>
-
-            <p>
-                This equation is an example of how mathematical content
-                can be displayed in a webpage. It is included to
-                demonstrate the MathML formatting introduced in the
-                worksheet.
-            </p>
-
-            <h4>Example of tabular data: Bridge repairs</h4>
-
-            <p>
-                HTML tables can present numerical data in a structured
-                format. The following table uses the bridge repair
-                example from the worksheet.
-            </p>
-
-            <table>
-                <tr>
-                    <th>Cost of repairs (£ million)</th>
-                    <th>Lifespan of repairs (years)</th>
-                </tr>
-
-                <tr>
-                    <td>0.7</td>
-                    <td>2</td>
-                </tr>
-            </table>
-
-            <p>
-                The example shows a repair cost of £0.7 million and a
-                lifespan of two years. Further rows should be added
-                only when the corresponding data are available.
-            </p>
-        </section>
-
-        <hr>
-
-        <!-- References -->
+        <!-- References (NOT counted): alphabetical order, Cite Them Right Harvard -->
         <section class="paper-section references">
             <h3 id="References">References</h3>
 
-            <p>
-                Angluin, D. (1988). Queries and concept learning.
-                <i>Machine Learning</i>.
-            </p>
+            <p id="ref-giulietti">
+                Giulietti, N., Caputo, A., Chiariotti, P. and Castellini, P. (2023)
+                &lsquo;SwimmerNET: underwater 2D swimmer pose estimation exploiting fully convolutional neural networks&rsquo;,
+                <i>Sensors</i>, 23(4), article 2364.
+                Available at:
+                <a href="https://doi.org/10.3390/s23042364"
+Download PDF
 
-            <p>
-                Cohn, D., Ghahramani, Z. and Jordan, M. (1994).
-                Active learning with statistical models.
-            </p>
-
-            <p>
-                Lewis, D. D. and Gale, W. A. (1994).
-                A sequential algorithm for training text classifiers.
-            </p>
-
-            <p>
-                Roy, N. and McCallum, A. (2001).
-                Toward optimal active learning through sampling
-                estimation of error reduction.
-            </p>
-
-            <p>
-                Seung, H. S., Opper, M. and Sompolinsky, H. (1992).
-                Query by committee.
-            </p>
-
-            <p>
-                Tong, S. and Koller, D. (2001).
-                Support vector machine active learning with applications
-                to text classification.
-            </p>
-
-            <p>
-                Vlachos, A. (2008).
-                A stopping criterion for active learning.
-            </p>
-
-            <p>
-                Toshihiko et al. (2023).
-                <a href="https://www.icevirtuallibrary.com/doi/full/10.1680/jbren.21.00034"
                    target="_blank"
-                   rel="noopener noreferrer">
-                    View the article in the ICE Virtual Library
-                </a>.
+                   rel="noopener noreferrer">https://doi.org/10.3390/s23042364</a>
+                (Accessed: [add date]).
+            </p>
+
+            <p id="ref-li">
+                Li, M. and Ning, C. (2025)
+                &lsquo;Human swimming posture recognition combining improved 3D convolutional network and attention residual network&rsquo;,
+                <i>PLOS ONE</i>, [add volume and article number].
+                Available at:
+                <a href="https://doi.org/10.1371/journal.pone.0337577"
+Article Retracted
+
+                   target="_blank"
+                   rel="noopener noreferrer">https://doi.org/10.1371/journal.pone.0337577</a>
+                (Accessed: [add date]).
+            </p>
+
+            <p id="ref-tran">
+                Tran, T. <i>et al.</i> (2024)
+                &lsquo;Analyzing swimming performance using drone captured aerial videos&rsquo;,
+                in <i>Proceedings of the 10th Workshop on Micro Aerial Vehicle Networks, Systems, and Applications (DroNet &rsquo;24)</i>.
+                [Add place of publication]: ACM.
+                Available at:
+                <a href="https://doi.org/10.1145/3661810.3663464"
+                   target="_blank"
+                   rel="noopener noreferrer">https://doi.org/10.1145/3661810.3663464</a>
+                (Accessed: [add date]).
+            </p>
+
+            <p id="ref-fourth">
+                [Add your fourth source here, in alphabetical position, with a hyperlink.]
             </p>
         </section>
 
@@ -438,5 +465,4 @@ At each epoch, the selected instances are presented to a machine or human oracle
 
     </main>
 
-</body>
-</html>
+       
