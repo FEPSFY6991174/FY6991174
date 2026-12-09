@@ -87,6 +87,25 @@
             overflow-wrap: anywhere;
         }
 
+        #topBtn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            padding: 10px 14px;
+            font-size: 18px;
+            color: white;
+            background-color: #003366;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+#topBtn:hover {
+    background-color: #1C9AB5;
+}
+
     </style>
 </head>
 
@@ -384,6 +403,8 @@
 
     </main>
 
+<button id="topBtn" onclick="scrollToTop()" title="Back to top" aria-label="Back to top">&uarr;</button>
+
 <!-- //////////////////////////////////////////////////////////////////////////////// -->
 <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
 <!-- //////////////////////////////////////////////////////////////////////////////// -->
@@ -474,5 +495,23 @@
 </script>
 
 
+<script>
+    // Show the button once the user has scrolled down 200px
+    function toggleTopButton() {
+        const btn = document.getElementById('topBtn');
+        if (window.scrollY > 200) {
+            btn.style.display = 'block';
+        } else {
+            btn.style.display = 'none';
+        }
+    }
+
+    // Scroll smoothly back to the top
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('scroll', toggleTopButton);
+</script>
 </body>
 </html>      
